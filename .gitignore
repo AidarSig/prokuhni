@@ -1,0 +1,10 @@
+node_modules/
+temp/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+
+dist/
+.DS_Store

@@ -1,0 +1,10 @@
+﻿.VideoPlayer__container--UONAO {
+  width: 100%;
+  height: 100%;
+}
+
+.VideoPlayer__restrictionOverlay--23uoB {
+  background-color: rgba(0, 0, 0, .68);
+  backdrop-filter: blur(15px);
+}
+
