@@ -11,6 +11,17 @@ export default defineConfig(({mode}) => {
   return {
     base: '/prokuhni/',
     plugins: [react(), tailwindcss(), {
+      // Only request the React entry and poster when Vite is serving or building the page.
+      name: 'site-entry',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: () => [
+          { tag: 'link', attrs: { rel: 'icon', href: '/favicon.png' } },
+          { tag: 'link', attrs: { rel: 'preload', as: 'image', href: '/hero-frames/000.webp', fetchpriority: 'high' } },
+          { tag: 'script', attrs: { type: 'module', src: '/src/main.jsx' }, injectTo: 'body' },
+        ],
+      },
+    }, {
       name: 'lead-api', configureServer: register, configurePreviewServer: register,
     }],
     build: { reportCompressedSize: false },

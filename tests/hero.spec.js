@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-const url = process.env.QA_URL || 'http://127.0.0.1:4174/'
+const url = process.env.QA_URL || 'http://127.0.0.1:4174/prokuhni/'
 const heroFrames = Array.from({length:95}, (_,i) => 'hero-frames/' + String(i).padStart(3,'0') + '.webp')
 test.describe.configure({ mode: 'parallel', timeout: 100000 })
 
 test('Исходный HTML, разметка и ассеты', async ({ request }) => {
-  const invalid = await request.post(url+'api/lead',{data:{}})
+  const invalid = await request.post(new URL('/api/lead',url).href,{data:{}})
   expect(await invalid.json()).toEqual({ok:false})
   const html = await (await request.get(url)).text()
   for (const tag of ['description', 'og:title', 'og:description', 'og:image']) {
